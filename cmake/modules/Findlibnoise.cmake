@@ -2,6 +2,20 @@ find_path(LIBNOISE_INCLUDE_DIR libnoise/noise.h)
 find_library(LIBNOISE_LIBRARY_RELEASE NAMES libnoise libnoise_static liblibnoise_static)
 find_library(LIBNOISE_LIBRARY_DEBUG NAMES libnoised libnoise_staticd liblibnoise_staticd)
 
+# Find system lib if the above fails
+if (NOT LIBNOISE_INCLUDE_DIR)
+    find_path(LIBNOISE_INCLUDE_DIR
+        NAMES noise/noise.h
+        PATHS /usr/include/ /usr/local/include
+    )
+endif()
+if (NOT LIBNOISE_LIBRARY_RELEASE)
+    find_library(LIBNOISE_LIBRARY_RELEASE
+        NAMES noise
+        PATHS /usr/lib /usr/local/lib
+    )
+endif()
+
 set(libnoise_LIB_FOUND FALSE)
 if (LIBNOISE_LIBRARY_RELEASE OR LIBNOISE_LIBRARY_DEBUG)
     set(libnoise_LIB_FOUND TRUE)
