@@ -2,7 +2,8 @@
 #include <iostream>
 #include <ctime>
 
-#include "opencv2/opencv.hpp"
+#include <opencv2/opencv.hpp>
+
 #include "libslic3r/Color.hpp"
 class QuantKMeans
 {
