@@ -239,7 +239,7 @@ bool run_post_process_scripts(std::string &src_path, bool make_copy, const std::
 {
     const auto *post_process = config.opt<ConfigOptionStrings>("post_process");
     if (// likely running in SLA mode
-        post_process == nullptr || 
+        post_process == nullptr ||
         // no post-processing script
         post_process->values.empty())
         return false;

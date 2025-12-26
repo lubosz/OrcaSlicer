@@ -26,7 +26,7 @@
 #endif
 
 namespace Slic3r {
-namespace GUI { 
+namespace GUI {
 
 wxDEFINE_EVENT(EVT_REMOVABLE_DRIVE_EJECTED, RemovableDriveEjectEvent);
 wxDEFINE_EVENT(EVT_REMOVABLE_DRIVES_CHANGED, RemovableDrivesChangedEvent);
@@ -82,7 +82,7 @@ void RemovableDriveManager::eject_drive()
 #ifndef REMOVABLE_DRIVE_MANAGER_OS_CALLBACKS
 	this->update();
 #endif // REMOVABLE_DRIVE_MANAGER_OS_CALLBACKS
-	BOOST_LOG_TRIVIAL(info) << "Ejecting started"; 
+	BOOST_LOG_TRIVIAL(info) << "Ejecting started";
 	std::scoped_lock<std::mutex> lock(m_drives_mutex);
 	auto it_drive_data = this->find_last_save_path_drive_data();
 	if (it_drive_data != m_current_drives.end()) {
@@ -117,7 +117,7 @@ void RemovableDriveManager::eject_drive()
 		CloseHandle(handle);
 		BOOST_LOG_TRIVIAL(info) << "Ejecting finished";
 		assert(m_callback_evt_handler);
-		if (m_callback_evt_handler) 
+		if (m_callback_evt_handler)
 			wxPostEvent(m_callback_evt_handler, RemovableDriveEjectEvent(EVT_REMOVABLE_DRIVE_EJECTED, std::pair< DriveData, bool >(std::move(*it_drive_data), true)));
 		m_current_drives.erase(it_drive_data);
 	}
@@ -138,7 +138,7 @@ std::string RemovableDriveManager::get_removable_drive_path(const std::string &p
 	for (const DriveData &drive_data : m_current_drives) {
 		char drive = drive_data.path[0];
 		if (drive == 'A' + letter)
-			return path;	
+			return path;
 	}
 	return m_current_drives.front().path;
 }
@@ -148,7 +148,7 @@ std::string RemovableDriveManager::get_removable_drive_from_path(const std::stri
 	std::scoped_lock<std::mutex> lock(m_drives_mutex);
 	std::size_t found = path.find_last_of("\\");
 	std::string new_path = path.substr(0, found);
-	int letter = PathGetDriveNumberW(boost::nowide::widen(new_path).c_str());	
+	int letter = PathGetDriveNumberW(boost::nowide::widen(new_path).c_str());
 	for (const DriveData &drive_data : m_current_drives) {
 		assert(! drive_data.path.empty());
 		if (drive_data.path.front() == 'A' + letter)
@@ -169,7 +169,7 @@ void RemovableDriveManager::volumes_changed()
 
 #else
 
-namespace search_for_drives_internal 
+namespace search_for_drives_internal
 {
 	static bool compare_filesystem_id(const std::string &path_a, const std::string &path_b)
 	{
@@ -274,7 +274,7 @@ void RemovableDriveManager::eject_drive()
 #endif // REMOVABLE_DRIVE_MANAGER_OS_CALLBACKS
 #if __APPLE__
 	// If eject is still pending on the eject thread, wait until it finishes.
-	//FIXME while waiting for the eject thread to finish, the main thread is not pumping Cocoa messages, which may lead 
+	//FIXME while waiting for the eject thread to finish, the main thread is not pumping Cocoa messages, which may lead
 	// to blocking by the diskutil tool for a couple (up to 10) seconds. This is likely not critical, as the eject normally
 	// finishes quickly.
 	this->eject_thread_finish();
@@ -335,7 +335,7 @@ void RemovableDriveManager::eject_drive()
 			}
 		}
 		assert(m_callback_evt_handler);
-		if (m_callback_evt_handler) 
+		if (m_callback_evt_handler)
 			wxPostEvent(m_callback_evt_handler, RemovableDriveEjectEvent(EVT_REMOVABLE_DRIVE_EJECTED, std::pair<DriveData, bool>(drive_data, success)));
 		if (success) {
 			// Remove the drive_data from m_current drives, searching by value, not by pointer, as m_current_drives may get modified during
@@ -413,7 +413,7 @@ void RemovableDriveManager::shutdown()
 {
 #if __APPLE__
 	// If eject is still pending on the eject thread, wait until it finishes.
-	//FIXME while waiting for the eject thread to finish, the main thread is not pumping Cocoa messages, which may lead 
+	//FIXME while waiting for the eject thread to finish, the main thread is not pumping Cocoa messages, which may lead
 	// to blocking by the diskutil tool for a couple (up to 10) seconds. This is likely not critical, as the eject normally
 	// finishes quickly.
 	this->eject_thread_finish();
@@ -450,7 +450,7 @@ bool RemovableDriveManager::set_and_verify_last_save_path(const std::string &pat
 	m_last_save_path = this->get_removable_drive_from_path(path);
 #endif
 
-	
+
 	m_exporting_finished = false;
 	return ! m_last_save_path.empty();
 }
@@ -461,13 +461,13 @@ RemovableDriveManager::RemovableDrivesStatus RemovableDriveManager::status()
 	RemovableDriveManager::RemovableDrivesStatus out;
 	{
 		std::scoped_lock<std::mutex> lock(m_drives_mutex);
-		out.has_eject = 
+		out.has_eject =
 			// Cannot control eject on Chromium.
 			platform_flavor() != PlatformFlavor::LinuxOnChromium &&
 			this->find_last_save_path_drive_data() != m_current_drives.end();
 		out.has_removable_drives = ! m_current_drives.empty();
 	}
-	if (! out.has_eject) 
+	if (! out.has_eject)
 		m_last_save_path.clear();
 	out.has_eject = out.has_eject && m_exporting_finished;
 	return out;
@@ -533,7 +533,7 @@ void RemovableDriveManager::thread_proc()
 std::vector<DriveData>::const_iterator RemovableDriveManager::find_last_save_path_drive_data() const
 {
 	return Slic3r::binary_find_by_predicate(m_current_drives.begin(), m_current_drives.end(),
-		[this](const DriveData &data){ return data.path < m_last_save_path; }, 
+		[this](const DriveData &data){ return data.path < m_last_save_path; },
 		[this](const DriveData &data){ return data.path == m_last_save_path; });
 }
 
