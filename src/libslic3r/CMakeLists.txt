@@ -564,6 +564,10 @@ set(OCCT_LIBS
     TKG2d
     TKMath
     TKernel
+    # Missing
+    TKDESTEP
+    TKQADraw
+    TKXSDRAWSTEP
 )
 
 target_link_libraries(libslic3r
