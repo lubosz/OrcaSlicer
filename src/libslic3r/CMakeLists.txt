@@ -538,11 +538,11 @@ target_include_directories(libslic3r SYSTEM PUBLIC ${OpenCASCADE_INCLUDE_DIR} ${
 find_package(JPEG REQUIRED)
 
 set(OCCT_LIBS
-    TKXDESTEP
-    TKSTEP
-    TKSTEP209
-    TKSTEPAttr
-    TKSTEPBase
+    # TKXDESTEP
+    # TKSTEP
+    # TKSTEP209
+    # TKSTEPAttr
+    # TKSTEPBase
     TKXCAF
     TKXSBase
     TKVCAF
