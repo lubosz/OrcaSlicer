@@ -699,6 +699,8 @@ if (WIN32)
     target_link_libraries(libslic3r_gui Advapi32)
 endif()
 
+target_link_libraries(libslic3r_gui webkit2gtk-4.1)
+
 source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${SLIC3R_GUI_SOURCES})
 
 encoding_check(libslic3r_gui)
