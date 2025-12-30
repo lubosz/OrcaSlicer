@@ -282,7 +282,7 @@ wxColor PresetComboBox::different_color(wxColor const &clr)
 wxString PresetComboBox::get_tooltip(const Preset &preset)
 {
     wxString tooltip = from_u8(preset.name);
-    
+
     // Add filament notes if available for filament presets
     if (m_type == Preset::TYPE_FILAMENT) {
         const DynamicConfig* config = &preset.config;
@@ -303,7 +303,7 @@ wxString PresetComboBox::get_tooltip(const Preset &preset)
             }
         }
     }
-    
+
     // BBS: FIXME
 #if 0
     if (m_type == Preset::TYPE_FILAMENT) {
