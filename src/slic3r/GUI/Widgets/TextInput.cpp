@@ -197,6 +197,11 @@ void TextInput::DoSetSize(int x, int y, int width, int height, int sizeFlags)
     if (text_ctrl) {
         wxSize textSize = text_ctrl->GetSize();
         textSize.x = size.x - textPos.x - labelSize.x - 10;
+
+        textSize.x = std::max(1, textSize.x);
+
+        // printf("🐱 About to set size %dx%d\n", textSize.x, textSize.y);
+
         text_ctrl->SetSize(textSize);
         text_ctrl->SetPosition({textPos.x, (size.y - textSize.y) / 2});
     }
