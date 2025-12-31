@@ -549,7 +549,9 @@ void DropDown::messureSize()
     wxWindow::SetSize(szContent);
 #ifdef __WXGTK__
     // Gtk has a wrapper window for popup widget
-    gtk_window_resize (GTK_WINDOW (m_widget), szContent.x, szContent.y);
+    gint newWidth = std::max(1, szContent.x);
+    gint newHeight = std::max(1, szContent.y);
+    gtk_window_resize (GTK_WINDOW (m_widget), newWidth, newHeight);
 #endif
     if (!groups.empty() && subDropDown == nullptr) {
         subDropDown = new DropDown(items);
