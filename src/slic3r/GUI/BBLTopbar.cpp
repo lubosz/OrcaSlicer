@@ -96,9 +96,28 @@ void BBLTopbarArt::DrawButton(wxDC& dc, wxWindow* wnd, const wxAuiToolBarItem& i
     int bmpX = 0, bmpY = 0;
     int textX = 0, textY = 0;
 
+    // const wxBitmap& bmp = item.GetState() & wxAUI_BUTTON_STATE_DISABLED
+    //     ? item.GetDisabledBitmap()
+    //     : item.GetBitmap();
+
+    // wxWindow* theWindow = item.GetWindow();
+
+    // printf("🥦 We have the window %p\n", wnd);
+
+    // wxBitmap bmpForWindow = item.GetBitmapFor(wnd);
+
+    // printf("Got bitmap for window!\n");
+
+    // wxBitmap bmp;
+    // if (item.GetState() & wxAUI_BUTTON_STATE_DISABLED) {
+    //     bmp = item.GetDisabledBitmap();
+    // } else {
+    //     bmp = item.GetBitmap();
+    // }
+
     const wxBitmap& bmp = item.GetState() & wxAUI_BUTTON_STATE_DISABLED
-        ? item.GetDisabledBitmap()
-        : item.GetBitmap();
+        ? item.GetDisabledBitmapFor(wnd)
+        : item.GetBitmapFor(wnd);
 
     const wxSize bmpSize = bmp.IsOk() ? bmp.GetScaledSize() : wxSize(0, 0);
 
